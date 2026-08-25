@@ -19,10 +19,11 @@ func (f *Filter) Insert(ctx context.Context, shardID string, key []byte) error {
 	if err := validate.Key(key); err != nil {
 		return ErrBadInput
 	}
-	_, err := f.ensureShard(shardID)
+	s, err := f.ensureShard(shardID)
 	if err != nil {
 		return err
 	}
+	s.Insert(key)
 	f.store.RecordInsert()
 	if f.audit != nil {
 		f.audit.Printf("insert shard=%s key_len=%d", shardID, len(key))

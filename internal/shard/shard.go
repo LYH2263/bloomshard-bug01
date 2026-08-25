@@ -38,7 +38,7 @@ func FromWire(id string, bits uint64, k uint8, words []uint64, inserted uint64) 
 }
 
 func (s *Shard) Insert(key []byte) {
-	_ = key
+	s.filter.InsertPositions(s.hasher.Positions(key))
 }
 
 func (s *Shard) Contains(key []byte) bool {
